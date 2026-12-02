@@ -30,7 +30,6 @@ Exploratory testing of **[mghara.com](https://mghara.com)** — an Egyptian onli
 
 - `findings.md` — the full session findings: all 35 bugs, the areas covered with no issues, and what could not be tested (and why).
 - `screenshots/` — the screenshot evidence, one file per Jira issue (`MG-01-…` → issue `MG-1`, and so on). MG-3 has no screenshot: the Genie error is intermittent and did not reproduce on retest, which is documented on the issue itself.
-- `docs/` — supporting documents from the engagement.
 
 ## Jira project
 
