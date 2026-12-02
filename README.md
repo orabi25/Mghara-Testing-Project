@@ -43,4 +43,4 @@ All 35 bugs are tracked here, each with its screenshot attached:
 
 ## Skills & tools used
 
-Exploratory testing · Test reporting · Jira · Defect lifecycle · Screenshot evidence capture (browser automation) · Arabic/English technical writing
+Python · Playwright · Chromium · Jira · GitHub
