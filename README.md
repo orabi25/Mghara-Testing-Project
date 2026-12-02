@@ -1,18 +1,18 @@
 # Mghara.com — Exploratory Testing Project
 
-Exploratory testing of **[mghara.com](https://mghara.com)** — an Egyptian online marketplace/directory (stores, restaurants, services, real estate, cars and technicians) — performed as a real client-style engagement: one focused session with full bug reporting on Jira and screenshot evidence for every bug.
+Exploratory testing of **[mghara.com](https://mghara.com)** — an Egyptian online marketplace/directory (stores, restaurants, services, real estate, cars and technicians) — performed as a real client-style engagement: two sessions with full bug reporting on Jira and screenshot evidence for every bug.
 
 ## Results at a glance
 
 | | |
 |---|---|
-| **Bugs found** | **35** |
+| **Bugs found** | **47** (35 in session 1 + 12 in session 2) |
 | Critical | 3 |
-| High | 6 |
-| Medium | 15 |
-| Low | 11 |
-| Screenshot evidence | 34 of 35 bugs (the remaining one is intermittent — documented with a retest note) |
-| Test session | 2 Dec 2026, 01:49–02:11 EET, Chrome (desktop) |
+| High | 7 |
+| Medium | 20 |
+| Low | 17 |
+| Screenshot evidence | Attached to the Jira issues (session 1: 34 of 35 — the remaining one is intermittent, documented with a retest note) |
+| Test sessions | Session 1: 2 Dec 2026, 01:49–02:11 EET, Chrome (desktop). Session 2: 2 Dec 2026 — scripted Playwright automation, a live logged-in journey, and RoboTest AI case generation + execution |
 
 ## The 3 critical bugs
 
@@ -26,15 +26,23 @@ Exploratory testing of **[mghara.com](https://mghara.com)** — an Egyptian onli
 - Filed all 35 defects on **Jira** (project `MG`), each with clear reproduction steps, expected vs actual results, and a severity rating.
 - Captured a **real screenshot for every reproducible bug** and attached it to its Jira issue.
 
+## Session 2 — automation, logged-in journey, RoboTest AI
+
+A second pass with different methods: scripted Playwright probes, a live logged-in journey on a dedicated test account, and 123 RoboTest AI test cases (89 black-box cases imported into Jira and executed in waves). It found **12 more bugs** (MG-36–MG-47) — including two password-change defects found by executing the generated cases — and confirmed a session-1 critical bug (the blank listings view, MG-2) is now **fixed**. Full details: `findings-session2.md`.
+
 ## Repository contents
 
-- `findings.md` — the full session findings: all 35 bugs, the areas covered with no issues, and what could not be tested (and why).
-- `screenshots/` — the screenshot evidence, one file per Jira issue (`MG-01-…` → issue `MG-1`, and so on). MG-3 has no screenshot: the Genie error is intermittent and did not reproduce on retest, which is documented on the issue itself.
+- `findings.md` — the session 1 findings: all 35 bugs, the areas covered with no issues, and what could not be tested (and why).
+- `findings-session2.md` — the session 2 findings: the 12 new bugs, what was verified working, and what could not be executed (and why).
+- `screenshots/` — session 1 screenshot evidence, one file per Jira issue (`MG-01-…` → issue `MG-1`, and so on). MG-3 has no screenshot: the Genie error is intermittent and did not reproduce on retest, which is documented on the issue itself.
+- `session2/screenshots/` — session 2 evidence and execution screenshots.
+- `session2/robotest-outputs.md` — what RoboTest AI produced in session 2 (test plan summary, generation batches, bug reports, Peer Review).
+- `scripts/` — the Playwright automation scripts used in session 2 (probes, the RoboTest-cases runner, and the execution waves).
 
 ## Jira project
 
-All 35 bugs are tracked here, each with its screenshot attached:
-**[Mghara project board](https://aorabi110.atlassian.net/jira/software/projects/MG/boards/5)** (issues `MG-1` – `MG-35`)
+All 47 bugs are tracked in one project, each with its evidence attached:
+**[Mghara project board](https://aorabi110.atlassian.net/jira/software/projects/MG/boards/5)** (issues `MG-1` – `MG-47`)
 
 ## Notes
 
@@ -43,4 +51,4 @@ All 35 bugs are tracked here, each with its screenshot attached:
 
 ## Skills & tools used
 
-Python · Playwright · Chromium · Jira · GitHub
+Python · Playwright · Chromium · RoboTest AI · Jira · GitHub
